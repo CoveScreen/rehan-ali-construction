@@ -1,6 +1,6 @@
-# Rehan Ali Construction — first release
+# Rehan Ali Construction — architectural workspace prototype
 
-A React, TypeScript, and Vite website built from the approved frontend prototype. It includes an illustrative 3D concept explorer and a Node.js enquiry API that emails submissions through SMTP when configured.
+A React, TypeScript, Vite, and Three.js single-page experience for preparing an early construction project brief. The existing brand and Node.js enquiry API are retained alongside an editable architectural workspace.
 
 ## Run locally
 
@@ -12,7 +12,22 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Open the Vite URL printed in the terminal. The enquiry form returns an explicit “not configured” error until valid SMTP settings are added to `.env`. Never commit `.env` or paste secret values into source files.
+Open the Vite URL printed in the terminal. In this local development preview, the proposal form only displays a request preview in the browser: it does not send email, upload data, or save contact details. Concept inputs and the project brief can be saved to this browser's local storage or exported as JSON; contact details are excluded from both. Never commit `.env` or paste secret values into source files.
+
+The estimate uses editable placeholder rates and unitless “demo units”; it is not a currency, company price, or quote. Its simplified quantities derive from gross floor area, modelled exterior openings, and estimated finish area. The included assumptions identify significant exclusions.
+
+## Architectural workspace
+
+The workspace uses one versioned project document as its source for the floor plan, generated 3D scene, project summary, and indicative estimate. It supports:
+
+- Editing the building footprint and storey height, adding/removing floors, and switching the active floor.
+- Selecting, moving, splitting, resizing, renaming, retyping, changing finishes on, and safely merging/removing rooms.
+- Placing, repositioning, resizing, and deleting exterior doors and windows. These openings are cut into the generated wall panels.
+- Assigning preview materials, changing floor visibility, and stepping or playing through construction stages that reveal the modeled elements.
+- Undo/redo, a configurable bedroom-layout preset, a configurable itemized demonstration estimate, and project brief fields.
+- Saving, reopening, duplicating, and resetting projects in browser local storage; exporting versioned JSON, a text brief, or a print summary.
+
+The walkthrough uses generated model geometry and pointer-lock first-person controls. It supports basic movement constrained by the exterior footprint, but does not implement gravity, stair navigation, or interior-wall collision. The workspace is a schematic concept tool, not professional CAD/BIM or construction documentation. Project data is local to the current browser unless a user exports it; no project database or account sync is provided.
 
 ## Enquiry email configuration
 
@@ -51,11 +66,13 @@ The supplied prototype had no verified company profile or real portfolio assets.
 - Any licences, registrations, or other credentials to be claimed.
 - Authorized project photographs and approved project descriptions or testimonials.
 
-The current form can deliver to the configured SMTP recipient even while public contact details are withheld, but it is not operational until the SMTP credentials, verified sender, and recipient are configured. No credentials are included in this repository.
+Outside Vite development mode, the proposal form posts to the existing `/api/enquiries` endpoint. The current form can deliver to the configured SMTP recipient even while public contact details are withheld, but it is not operational until the SMTP credentials, verified sender, and recipient are configured. No credentials are included in this repository.
 
-## Concept explorer limitations
+## Concept and estimate limitations
 
-The procedural 3D model and generated room layout are illustrative interface demos, not architectural, structural, CAD/BIM, engineering, permit, or construction plans. Dimensions, room positions, materials, and staged construction are not validated. Obtain qualified design and engineering review before using any real project information to make construction decisions.
+The 2D plan and procedurally generated 3D scene share the same room, floor, opening, and material inputs. The 3D view models schematic floors, partitions, exterior wall panels with door/window gaps, and a roof; it is not professional CAD/BIM, structural, engineering, permit, or construction documentation. Geometry, room layout, materials, and dimensions are not validated against building codes, site conditions, or professional specifications. The walkthrough has only simple exterior-boundary constraints, with no gravity, stair navigation, or interior-wall collision. Obtain qualified design and engineering review before using real project information to make construction decisions.
+
+The itemized estimate is a configurable product-demo calculation only. Its unitless rates are demonstration values, not currency, location-specific costs, supplier pricing, or company-approved rates. Quantities are simplified model-derived indicators. It excludes site and ground conditions, land, design and professional fees, approvals, services, taxes, and other project-specific costs; its demonstration allowance is not a project-specific contingency. Do not use it to budget or make purchasing decisions.
 
 The site uses no external portfolio imagery, avatar, analytics, or unverified testimonials. Its neutral visual identity is a starting point until approved company branding and assets are available.
 
